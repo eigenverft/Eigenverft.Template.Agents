@@ -1,8 +1,19 @@
+---
+name: review-software-boundaries
+description: Use for a read-only review when the user requests an assessment of software boundaries or concrete alternative arrangements for capabilities and responsibilities. Compare the current arrangement with multiple credible alternatives at the relevant structural level, including source organization, modules, components, build units, libraries, packages, services, deployment units, and repositories. Assess cohesion, independence, contracts, trade-offs, and costs, and recommend the most suitable arrangement without implementing it.
+---
+
 # Choosing software boundaries
 
 A software boundary determines which responsibilities, contracts, implementation details, or artifacts belong together and which can remain independent. Good boundaries preserve coherent behavior while allowing useful independence. Excessive breadth and unnecessary fragmentation both impose recurring costs on consumers and maintainers.
 
 Use this guide when adding functionality, proposing an extraction, or reconsidering an existing arrangement. Apply it at the relevant level, whether the goal concerns source organization, modules, components, build units, libraries, packages, services, deployment units, or repositories. Aim for coherent responsibilities and supportable contracts, not a particular unit count or topology. Consumer means any caller or user of a unit, including another part of the same codebase. Distribution, version resolution, and release considerations apply where the boundary actually controls them.
+
+## Review scope and working mode
+
+Resolve the review target and scope from the user's request. If no narrower scope is specified, examine the entire available project or established review subject. Ground the review in actual responsibilities, source, interfaces, dependencies, and relevant available evidence; external consumers are not required. Respect explicit scope exclusions and disclose material evidence limitations.
+
+This is a read-only review. Inspect authorized sources without modifying files, repository or Git state, dependencies, or application behavior. Do not execute builds, tests, generators, or project scripts. Return the comparison and recommendation in chat, following the decision method below. Implementation requires a separate request.
 
 ## What each boundary controls
 
