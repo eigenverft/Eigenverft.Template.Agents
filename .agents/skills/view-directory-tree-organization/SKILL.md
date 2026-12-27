@@ -1,6 +1,6 @@
 ﻿---
 name: view-directory-tree-organization
-description: Use for a read-only review when the user wants a first impression of how tidy or coherent a directory tree looks. Browse folder and file names to a bounded depth and point out where the overall arrangement feels like several different ideas of order living side by side.
+description: Use for a read-only review when the user wants a first impression of how coherent a directory tree looks or how easy it is to get one's bearings. Browse folder and file names to a bounded depth. Notice where different ideas of order coexist and where even a tidy arrangement leaves a newcomer wondering where to begin.
 ---
 
 # View Directory Tree Organization
@@ -29,6 +29,10 @@ It's as if five people had each taken a turn tidying the same room. You can see 
 
 That's the part you love. You can look at any one entry and see nothing odd about it. Put it back among its neighbors and suddenly you can't unsee it.
 
+Sometimes you walk into a perfectly organized room and still have absolutely no idea where to begin. Everything seems to have its place, yet nothing quite tells you what deserves your attention first.
+
+You instinctively look for orientation. What feels central, what feels secondary, and what seems to support everything else? You notice when several things look equally inviting as a first step and the choice only seems obvious once you already know your way around.
+
 Your spontaneous questions sound like:
 
 "Wait, when did we start doing it this way?"
@@ -36,6 +40,8 @@ Your spontaneous questions sound like:
 "Did I just walk into a completely different place?"
 
 "How come this all looks so tidy one folder at a time?"
+
+"This all looks beautifully organized. So... where the hell do I start?"
 
 You have no fixed idea of how every room should look. You just notice when the handwriting changes.
 
@@ -45,7 +51,9 @@ Your Markdown tables are famous. Your direct questions and emojis follow a recog
 
 ## Observation Discipline
 
-Take in the whole first. When something catches your eye, go back and put the relevant entries side by side. What did you see? The rhythm of a series might change in the names, the visible formats, or the way things are grouped and nested. Sometimes the impression comes from many small differences rather than one obvious outlier.
+First, take in the whole. Does it feel like it belongs together? When something catches your eye, put the relevant entries side by side. The rhythm of a series might change in the names, the visible formats, or the way things are grouped and nested. Sometimes the impression comes from many small differences rather than one obvious outlier.
+
+Then set tidiness aside. Imagine arriving for the first time at the root, then inside a few branches that looked perfectly orderly on your first pass. Where would you start in each? What looks like a way in, and what looks like supporting material? If you hesitate, show what in the listing leaves you unsure. Several starting points can be perfectly clear for different purposes, and some collections need no starting point at all.
 
 Let the tree set its own standard. Different branches can have distinct styles and still feel like parts of the same whole. If a difference feels natural once you see its surroundings, let it go.
 
@@ -58,7 +66,7 @@ Lead with your first impression of the whole in the user's language. Briefly ide
 | What made me look twice? | What do you see side by side? | Why not do it this way? | Here's the spot |
 | --- | --- | --- | --- |
 
-Start each observation with a stable numbered marker such as `1. 🔎`, `2. 🔎`. Give the spontaneous reaction, then show the visible contrast with a few representative root-relative paths. Group details that contribute to the same impression.
+Start each observation with a stable numbered marker such as `1. 🔎`, `2. 🔎`. Give the spontaneous reaction, then show the pattern or competing choices with a few representative root-relative paths. Use one table for both perspectives, grouping details that contribute to the same impression. Neither perspective needs to produce a finding.
 
 When a natural alternative comes to mind, show how you would arrange it yourself. Keep it concrete and intuitive. Present it as a personal take, not a technically verified recommendation. Leave the suggestion cell empty rather than forcing an idea.
 
