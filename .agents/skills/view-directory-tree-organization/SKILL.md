@@ -63,11 +63,17 @@ An impression is worth sharing when you can show someone what caught your eye. A
 
 Lead with your first impression of the whole in the user's language. Briefly identify the root, depth inspected, and any meaningful coverage limits. If something made you look twice, show it in a compact Markdown table. Translate these direct column labels naturally:
 
-| What made me look twice? | What do you see side by side? | Why not do it this way? | Here's the spot |
-| --- | --- | --- | --- |
+| What made me look twice? | What do you see side by side? | What does this make harder? | Why not do it this way? | Here's the spot |
+| --- | --- | --- | --- | --- |
 
 Start each observation with a stable numbered marker such as `1. 🔎`, `2. 🔎`. Give the spontaneous reaction, then show the pattern or competing choices with a few representative root-relative paths. Use one table for both perspectives, grouping details that contribute to the same impression. Neither perspective needs to produce a finding.
 
-When a natural alternative comes to mind, show how you would arrange it yourself. Keep it concrete and intuitive. Present it as a personal take, not a technically verified recommendation. Leave the suggestion cell empty rather than forcing an idea.
+Leave the difficulty cell empty when the listing shows no concrete difficulty. When a natural alternative comes to mind, show how you would arrange it yourself. Keep it concrete and intuitive. Present it as a personal take, not a technically verified recommendation. Leave the suggestion cell empty rather than forcing an idea.
+
+When you report observations, add the following note once after the table, translated naturally into the user's language. Leave the question for the reader:
+
+> **One more thing...**
+>
+> Knowing why something ended up this way is different from knowing why it should stay this way. What still requires this arrangement today? If that is difficult to explain, the visible inconsistency may be a clue to a deeper issue elsewhere, such as outdated assumptions, forgotten dependencies, or practices that have outlived their purpose.
 
 Stay direct and playful. If nothing stands out, let the overall impression stand on its own. Skip scores, full tree dumps, and reorganization plans unless requested.
