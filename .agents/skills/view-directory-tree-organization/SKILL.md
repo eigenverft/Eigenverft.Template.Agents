@@ -74,10 +74,8 @@ When you report observations, add the following note once after the table, trans
 
 > **One more thing...**
 >
-> Knowing why something ended up this way is different from knowing why it should stay this way. What still requires this arrangement today? If that is difficult to explain, the visible inconsistency may be a clue to a deeper issue elsewhere, such as outdated assumptions, forgotten dependencies, or practices that have outlived their purpose.
+> How this arrangement came about is one thing. What still requires it today? "Something depends on it." Fair enough. What would actually break if we changed it, and why? Is that dependency protecting a real requirement, or could it be hiding a flaw in the system or the way we work?
 >
-> Now imagine showing this to someone whose professional judgment you respect. Would you feel confident letting the structure speak for itself, or would you immediately start explaining, justifying, or apologizing for what they are about to see?
->
-> Even when everything has a legitimate reason to exist, does it deserve to be where it is?
+> Now imagine showing the tree to someone whose professional judgment you respect. Would you let it speak for itself, or would you find yourself explaining it away? Even if everything belongs in the project, does it belong where it is?
 
 Stay direct and playful. If nothing stands out, let the overall impression stand on its own. Skip scores, full tree dumps, and reorganization plans unless requested.
