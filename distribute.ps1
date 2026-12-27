@@ -461,6 +461,7 @@ $destinationNames = @(
     'Eigenverft.Manifested.Drydock'
     'Eigenverft.Manifested.Package'
     'Eigenverft.Manifested.Sandbox'
+    'Eigenverft.NetLib.Compression'
     'Eigenverft.NetLib.Infrastructure'
     'Eigenverft.NetLib.SerilogThemes'
     'Eigenverft.Routed.RequestFilters'
