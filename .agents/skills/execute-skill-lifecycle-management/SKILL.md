@@ -12,6 +12,8 @@ Repository skill operations target `.agents/skills` resolved from git root. The 
 
 `SKILL.md` is the only required package file. Create harness-specific metadata only when explicitly requested; the default package has no `agents/openai.yaml`.
 
+Save every `SKILL.md` as UTF-8 without a byte order mark (BOM). The opening `---` must start at byte zero for skill discovery. The script writes this format on creation and whenever it rewrites `SKILL.md`.
+
 ## Workflow
 
 1. Create a skill
@@ -134,7 +136,7 @@ Use `references/softskill_checklists.md` for the concise naming, authoring, meta
 - Replace all template TODO text in generated `SKILL.md`.
 - Ensure all required behavior is defined in `SKILL.md` and its referenced resources, independently of optional harness metadata.
 - When present, ensure `agents/openai.yaml` has meaningful `display_name` and `short_description`.
-- Run `validate` after every `create` or `update`.
+- Run `validate` on the finished `SKILL.md` after creation, updates, or direct edits. Both `validate` and `compatibility-check` reject a leading BOM or invalid UTF-8, even when a text editor shows a normal opening delimiter.
 - Run only a safe, non-mutating smoke check unless the user separately authorizes the skill's real action.
 
 ## Troubleshooting

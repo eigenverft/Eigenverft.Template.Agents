@@ -1,4 +1,4 @@
-﻿---
+---
 name: view-misleading-code-names
 description: Use for a read-only review when the user asks whether names in a codebase accurately describe what things are, do, or apply to. Compare each name's meaning in context with the element's current role and use. Report material discrepancies in a compact Markdown table, leaving naming preferences aside.
 ---

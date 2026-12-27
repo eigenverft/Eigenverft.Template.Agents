@@ -1,4 +1,4 @@
-﻿---
+---
 name: view-directory-tree-organization
 description: Use for a read-only review when the user wants a first impression of how coherent a directory tree looks or how easy it is to get one's bearings. Browse folder and file names to a bounded depth. Notice where different ideas of order coexist and where even a tidy arrangement leaves a newcomer wondering where to begin.
 ---

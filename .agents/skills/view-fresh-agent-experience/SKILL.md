@@ -1,4 +1,4 @@
-﻿---
+---
 name: view-fresh-agent-experience
 description: Use for a read-only review when the user asks how a fresh agent would understand the purpose of an unfamiliar repository, workspace, or body of material and get started. Follow the clues available to a newcomer and show where guidance, documentation, and actual practice leave the agent guessing, backtracking, or confidently heading the wrong way.
 ---

@@ -17,6 +17,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
 $MaxSkillNameLength = 64
+# Windows PowerShell 5.1's Set-Content -Encoding UTF8 puts a BOM before the opening ---.
+$SkillUtf8 = [System.Text.UTF8Encoding]::new($false, $true)
 $AllowedResources = @("scripts", "references", "assets")
 $AllowedInterfaceKeys = @("display_name", "short_description", "icon_small", "icon_large", "brand_color", "default_prompt")
 $AllowedFrontmatterKeys = @("name", "description", "license", "compatibility", "allowed-tools", "metadata")
@@ -551,13 +553,12 @@ function Set-BodyTitle {
 }
 
 function Write-SkillDocument {
-    param([string]$SkillMdPath, [string]$FrontmatterText, [string]$BodyText)
+    param([string]$SkillMdPath, [string]$Content)
 
-    $content = "---`n$FrontmatterText`n---`n`n$BodyText"
-    if (-not $content.EndsWith("`n")) {
-        $content += "`n"
+    if (-not $Content.EndsWith("`n")) {
+        $Content += [Environment]::NewLine
     }
-    Set-Content -LiteralPath $SkillMdPath -Value $content -Encoding UTF8
+    [System.IO.File]::WriteAllText($SkillMdPath, $Content, $SkillUtf8)
 }
 
 function Get-UnquotedValue {
@@ -701,8 +702,16 @@ function Test-SkillValidity {
         return [pscustomobject]@{ Valid = $false; Message = "SKILL.md not found" }
     }
 
-    $content = Get-Content -LiteralPath $skillMdPath -Raw -Encoding UTF8
-    if (-not $content.StartsWith("---")) {
+    # Get-Content hides a leading BOM, but Codex needs the delimiter at byte zero.
+    try {
+        $content = $SkillUtf8.GetString([System.IO.File]::ReadAllBytes($skillMdPath))
+    } catch [System.Text.DecoderFallbackException] {
+        return [pscustomobject]@{ Valid = $false; Message = "SKILL.md must be valid UTF-8 without a BOM." }
+    }
+    if ($content -match '\A\uFEFF') {
+        return [pscustomobject]@{ Valid = $false; Message = "SKILL.md starts with a UTF-8 BOM. Save as UTF-8 without BOM so --- starts at byte zero." }
+    }
+    if (-not $content.StartsWith("---", [System.StringComparison]::Ordinal)) {
         return [pscustomobject]@{ Valid = $false; Message = "No YAML frontmatter found" }
     }
     if ($content -notmatch '(?s)\A---\r?\n(.*?)\r?\n---') {
@@ -865,7 +874,7 @@ try {
 
                 $skillTitle = Get-SkillTitle -NormalizedSkillName $normalizedSkillName
                 $content = $SkillTemplate.Replace("__SKILL_NAME__", $normalizedSkillName).Replace("__SKILL_TITLE__", $skillTitle)
-                Set-Content -LiteralPath $skillMdPath -Value $content -Encoding UTF8
+                Write-SkillDocument -SkillMdPath $skillMdPath -Content $content
                 Write-Output "[OK] Created SKILL.md"
 
                 if (-not [string]::IsNullOrWhiteSpace($Interface)) {
@@ -914,7 +923,7 @@ try {
                 throw "-PruneResources removes directories. Re-run with -ConfirmDestructive after verifying the exact target skill '$skillDirectory'."
             }
 
-            $skillContent = Get-Content -LiteralPath $skillMdPath -Raw -Encoding UTF8
+            $skillContent = [System.IO.File]::ReadAllText($skillMdPath, $SkillUtf8)
             $parts = Split-FrontmatterAndBody -SkillContent $skillContent
             $frontmatter = $parts.Frontmatter
             $body = $parts.Body
@@ -932,7 +941,7 @@ try {
                 $body = Set-BodyTitle -BodyText $body -NewTitle $Title
             }
             if ($hasDescription -or $hasTitle -or $hasBodyFile) {
-                Write-SkillDocument -SkillMdPath $skillMdPath -FrontmatterText $frontmatter -BodyText $body
+                Write-SkillDocument -SkillMdPath $skillMdPath -Content "---`n$frontmatter`n---`n`n$body"
                 Write-Output "[OK] Updated SKILL.md"
             }
 
